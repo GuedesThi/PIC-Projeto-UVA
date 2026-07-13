@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIC UVA | Eletromobilidade no Rio de Janeiro</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="shortcut icon" href="favicon.svg" />
+    <meta
+      name="description"
+      content="Projeto de Iniciação Científica da Universidade Veiga de Almeida sobre eletromobilidade e eletropostos no Rio de Janeiro."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Biblioteca CSS do Leaflet para o Mapa -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Efeitos Visuais de Fundo -->
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- Interface Principal -->
+    <main id="appShell" class="app-shell">
+      <!-- Topbar Protegida por Container -->
+      <div class="container">
+        <header class="topbar">
+          <div class="brand-with-logo">
+            <div
+              class="uva-logo compact"
+              aria-label="Universidade Veiga de Almeida"
+            >
+              <div class="uva-mark">
+                <span>UVA</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="uva-name">Universidade<br />Veiga de Almeida</div>
+            </div>
+            <div class="brand">PIC Eletromobilidade</div>
+          </div>
+          <div class="topbar-actions">
+            <span class="role-pill" id="roleBadge">Cientista</span>
+            <span class="user-email" id="userEmail">thiago@uva.br</span>
+            <button class="btn ghost small" id="themeToggle" type="button">
+              Tema
+            </button>
+          </div>
+        </header>
+      </div>
+
+      <!-- Hero Section Protegida por Container -->
+      <div class="container">
+        <header class="hero">
+          <div class="hero-main">
+            <div class="eyebrow">Universidade Veiga de Almeida</div>
+            <h1>Eletromobilidade no estado do Rio de Janeiro</h1>
+            <p class="subtitle">
+              Projeto de Iniciação Científica da UVA para mapear eletropostos,
+              analisar cobertura urbana e apoiar estudos sobre infraestrutura de
+              recarga e mobilidade elétrica no estado do Rio de Janeiro.
+            </p>
+            <div class="hero-actions">
+              <button class="btn" id="showRioStations" type="button">
+                Ver todos os eletropostos
+              </button>
+              <button class="btn" id="resetFilters" type="button">
+                Limpar filtros
+              </button>
+              <a class="btn ghost" href="#mapa">Ver mapa</a>
+            </div>
+            <div class="status" id="status">
+              Painel local conectado com sucesso.
+            </div>
+            <div class="build-info" id="buildInfo">
+              Versão Local Dinâmica (412 Postos)
+            </div>
+          </div>
+
+          <!-- Cards de Métricas -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-label">Pontos ativos</span>
+              <span class="stat-value" data-stat="total">--</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Conectores</span>
+              <span class="stat-value" data-stat="connectors">--</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Áreas mapeadas</span>
+              <span class="stat-value" data-stat="zones">--</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Acesso público</span>
+              <span class="stat-value" data-stat="public">--</span>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <!-- Filtros Protegidos por Container -->
+      <div class="container">
+        <section class="filters">
+          <div class="field">
+            <label for="searchInput">Pesquisar pontos</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Nome, bairro, endereço ou cidade"
+            />
+          </div>
+          <div class="field">
+            <label for="regionSelect">Região</label>
+            <select id="regionSelect"></select>
+          </div>
+          <div class="field">
+            <label for="zoneSelect">Cidade</label>
+            <select id="zoneSelect"></select>
+          </div>
+          <div class="field">
+            <label for="accessSelect">Acesso</label>
+            <select id="accessSelect"></select>
+          </div>
+          <div class="field">
+            <label for="typeSelect">Tipo de carregamento</label>
+            <select id="typeSelect"></select>
+          </div>
+        </section>
+      </div>
+
+      <!-- Grade de Gráficos Protegida por Container -->
+      <div class="container">
+        <section class="dashboard-grid">
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <div>
+                <h3>Pontos por área</h3>
+                <p>Distribuição por região de coleta</p>
+              </div>
+              <span class="panel-meta" id="zoneMeta">--</span>
+            </header>
+            <div class="chart-wrap">
+              <canvas
+                id="zoneChart"
+                role="img"
+                aria-label="Pontos por área"
+              ></canvas>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <div>
+                <h3>Tipos de carregamento</h3>
+                <p>Mix atual da infraestrutura</p>
+              </div>
+              <span class="panel-meta" id="typeMeta">--</span>
+            </header>
+            <div class="chart-wrap">
+              <canvas
+                id="typeChart"
+                role="img"
+                aria-label="Tipos de carregamento"
+              ></canvas>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <div>
+                <h3>Acesso aos pontos</h3>
+                <p>Rede ativa e disponibilidade</p>
+              </div>
+              <span class="panel-meta" id="accessMeta">--</span>
+            </header>
+            <div class="chart-wrap">
+              <canvas
+                id="accessChart"
+                role="img"
+                aria-label="Acesso aos pontos"
+              ></canvas>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <header class="panel-header">
+              <div>
+                <h3>Top Cidades</h3>
+                <p>Concentração de eletropostos por município</p>
+              </div>
+              <span class="panel-meta" id="bairroMeta">--</span>
+            </header>
+            <div class="chart-wrap">
+              <canvas
+                id="bairroChart"
+                role="img"
+                aria-label="Top Cidades"
+              ></canvas>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Mapa e Lista Protegidos por Container -->
+      <div class="container">
+        <section class="lower-grid">
+          <article class="panel map-panel" id="mapa">
+            <header class="panel-header">
+              <div>
+                <h3>Mapa dos postos</h3>
+                <p>Visualize cobertura e clusters</p>
+              </div>
+              <button class="btn ghost small" id="fitMap" type="button">
+                Enquadrar
+              </button>
+            </header>
+            <div id="map"></div>
+          </article>
+
+          <article class="panel list-panel" id="lista">
+            <header class="panel-header">
+              <div>
+                <h3>Pontos encontrados</h3>
+                <p>Resultado dos filtros ativos</p>
+              </div>
+              <span class="panel-meta" id="resultsCount">--</span>
+            </header>
+            <div id="results" class="results-grid"></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Footer Protegido por Container -->
+      <div class="container">
+        <footer class="footer">
+          <div>
+            Projeto de Iniciação Científica UVA sobre eletromobilidade e
+            eletropostos no Rio de Janeiro.
+          </div>
+          <div>Universidade Veiga de Almeida · 2026</div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Scripts CDN das Bibliotecas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="site.js?v=20260708"></script>
+  </body>
+</html>
