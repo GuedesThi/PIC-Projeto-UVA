@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PIC UVA | Eletromobilidade no Rio de Janeiro</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="shortcut icon" href="favicon.svg" />
-    <meta
-      name="description"
-      content="Projeto de Iniciação Científica da Universidade Veiga de Almeida sobre eletromobilidade e eletropostos no Rio de Janeiro."
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,9 +25,7 @@
     <div class="bg-orb orb-2" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <!-- Interface Principal -->
     <main id="appShell" class="app-shell">
-      <!-- Topbar Protegida por Container -->
       <div class="container">
         <header class="topbar">
           <div class="brand-with-logo">
@@ -59,7 +51,6 @@
         </header>
       </div>
 
-      <!-- Hero Section Protegida por Container -->
       <div class="container">
         <header class="hero">
           <div class="hero-main">
@@ -71,9 +62,6 @@
               recarga e mobilidade elétrica no estado do Rio de Janeiro.
             </p>
             <div class="hero-actions">
-              <button class="btn" id="showRioStations" type="button">
-                Ver todos os eletropostos
-              </button>
               <button class="btn" id="resetFilters" type="button">
                 Limpar filtros
               </button>
@@ -83,33 +71,27 @@
               Painel local conectado com sucesso.
             </div>
             <div class="build-info" id="buildInfo">
-              Versão Local Dinâmica (412 Postos)
+              Versão Local Dinâmica (543 Postos)
             </div>
           </div>
 
-          <!-- Cards de Métricas -->
           <div class="hero-stats">
             <div class="stat-card">
               <span class="stat-label">Pontos ativos</span>
               <span class="stat-value" data-stat="total">--</span>
             </div>
             <div class="stat-card">
-              <span class="stat-label">Conectores</span>
+              <span class="stat-label">Conectores Mapeados</span>
               <span class="stat-value" data-stat="connectors">--</span>
             </div>
             <div class="stat-card">
-              <span class="stat-label">Áreas mapeadas</span>
+              <span class="stat-label">Municípios Mapeados</span>
               <span class="stat-value" data-stat="zones">--</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Acesso público</span>
-              <span class="stat-value" data-stat="public">--</span>
             </div>
           </div>
         </header>
       </div>
 
-      <!-- Filtros Protegidos por Container -->
       <div class="container">
         <section class="filters">
           <div class="field">
@@ -121,32 +103,25 @@
             />
           </div>
           <div class="field">
-            <label for="regionSelect">Região</label>
+            <label for="regionSelect">Região de Governo</label>
             <select id="regionSelect"></select>
           </div>
           <div class="field">
-            <label for="zoneSelect">Cidade</label>
+            <label for="zoneSelect">Município</label>
             <select id="zoneSelect"></select>
-          </div>
-          <div class="field">
-            <label for="accessSelect">Acesso</label>
-            <select id="accessSelect"></select>
-          </div>
-          <div class="field">
-            <label for="typeSelect">Tipo de carregamento</label>
-            <select id="typeSelect"></select>
           </div>
         </section>
       </div>
 
-      <!-- Grade de Gráficos Protegida por Container -->
       <div class="container">
         <section class="dashboard-grid">
           <article class="panel chart-panel">
             <header class="panel-header">
               <div>
-                <h3>Pontos por área</h3>
-                <p>Distribuição por região de coleta</p>
+                <h3>Postos por Região</h3>
+                <p>
+                  Concentração de eletropostos nas Regiões de Governo do ERJ
+                </p>
               </div>
               <span class="panel-meta" id="zoneMeta">--</span>
             </header>
@@ -158,43 +133,12 @@
               ></canvas>
             </div>
           </article>
+
           <article class="panel chart-panel">
             <header class="panel-header">
               <div>
-                <h3>Tipos de carregamento</h3>
-                <p>Mix atual da infraestrutura</p>
-              </div>
-              <span class="panel-meta" id="typeMeta">--</span>
-            </header>
-            <div class="chart-wrap">
-              <canvas
-                id="typeChart"
-                role="img"
-                aria-label="Tipos de carregamento"
-              ></canvas>
-            </div>
-          </article>
-          <article class="panel chart-panel">
-            <header class="panel-header">
-              <div>
-                <h3>Acesso aos pontos</h3>
-                <p>Rede ativa e disponibilidade</p>
-              </div>
-              <span class="panel-meta" id="accessMeta">--</span>
-            </header>
-            <div class="chart-wrap">
-              <canvas
-                id="accessChart"
-                role="img"
-                aria-label="Acesso aos pontos"
-              ></canvas>
-            </div>
-          </article>
-          <article class="panel chart-panel">
-            <header class="panel-header">
-              <div>
-                <h3>Top Cidades</h3>
-                <p>Concentração de eletropostos por município</p>
+                <h3>Top Bairros (Rio de Janeiro)</h3>
+                <p>Concentração de eletropostos por Bairro na Capital</p>
               </div>
               <span class="panel-meta" id="bairroMeta">--</span>
             </header>
@@ -202,21 +146,24 @@
               <canvas
                 id="bairroChart"
                 role="img"
-                aria-label="Top Cidades"
+                aria-label="Top Bairros no Rio de Janeiro"
               ></canvas>
             </div>
           </article>
         </section>
       </div>
 
-      <!-- Mapa e Lista Protegidos por Container -->
       <div class="container">
         <section class="lower-grid">
           <article class="panel map-panel" id="mapa">
             <header class="panel-header">
               <div>
                 <h3>Mapa dos postos</h3>
-                <p>Visualize cobertura e clusters</p>
+                <p style="color: red">
+                  Por se tratar de um estudo que utiliza dados públicos, os
+                  pontos podem apresentar imprecisões de alguns quilômetros em
+                  relação à sua real localidade.
+                </p>
               </div>
               <button class="btn ghost small" id="fitMap" type="button">
                 Enquadrar
@@ -238,7 +185,97 @@
         </section>
       </div>
 
-      <!-- Footer Protegido por Container -->
+      <!-- SECÇÃO DE EQUIPE DE PESQUISA COM O TEU LATTES INCLUÍDO -->
+      <div class="container">
+        <section class="panel team-panel">
+          <header class="panel-header">
+            <div>
+              <h3>Equipe de Pesquisa</h3>
+              <p>
+                Membros oficiais e autoria do Projeto de Iniciação Científica
+              </p>
+            </div>
+          </header>
+
+          <div class="team-container">
+            <!-- Orientador Destaque -->
+            <div class="team-section">
+              <span class="team-role-title">Orientador</span>
+              <a
+                href="http://lattes.cnpq.br/4883854428018924"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="member-card orientador-card"
+                title="Clique para ver o Currículo Lattes do Orientador"
+              >
+                <div class="member-info">
+                  <span class="member-name">Ricardo Soares</span>
+                  <span class="lattes-badge">Currículo Lattes ↗</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Pesquisadores -->
+            <div class="team-section">
+              <span class="team-role-title">Pesquisadores</span>
+              <div class="researchers-grid">
+                <a
+                  href="https://lattes.cnpq.br/5980971858887896"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="member-card researcher-link"
+                  title="Clique para ver o Currículo Lattes de Rafaela Naegele"
+                >
+                  <span class="member-name">Rafaela Naegele Alvernaz</span>
+                  <span class="lattes-badge mini">Lattes ↗</span>
+                </a>
+
+                <a
+                  href="https://lattes.cnpq.br/4240990291609690"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="member-card researcher-link"
+                  title="Clique para ver o Currículo Lattes de Pablo Ginio"
+                >
+                  <span class="member-name">Pablo Ginio Vimercati Simas</span>
+                  <span class="lattes-badge mini">Lattes ↗</span>
+                </a>
+
+                <div class="member-card">
+                  <span class="member-name">Augusto Ahn Ka</span>
+                </div>
+
+                <a
+                  href="http://lattes.cnpq.br/8917739517449169"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="member-card researcher-link"
+                  title="Clique para ver o Currículo Lattes de Thiago Guedes"
+                >
+                  <span class="member-name">Thiago dos Santos Guedes</span>
+                  <span class="lattes-badge mini">Lattes ↗</span>
+                </a>
+
+                <a
+                  href="https://lattes.cnpq.br/3160885494995870"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="member-card researcher-link"
+                  title="Clique para ver o Currículo Lattes de Rafael Venancio"
+                >
+                  <span class="member-name">Rafael Venancio Lima Candido</span>
+                  <span class="lattes-badge mini">Lattes ↗</span>
+                </a>
+
+                <div class="member-card">
+                  <span class="member-name">Lucas Furtado de Souza</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <div class="container">
         <footer class="footer">
           <div>
@@ -250,13 +287,12 @@
       </div>
     </main>
 
-    <!-- Scripts CDN das Bibliotecas -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <script src="site.js?v=20260708"></script>
+    <script src="site.js"></script>
   </body>
 </html>
